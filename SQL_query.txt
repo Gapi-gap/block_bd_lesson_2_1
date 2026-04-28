@@ -1,0 +1,45 @@
+create table if not  exists genre (
+	genre_id INTEGER primary key,
+	name varchar(60) not null
+);
+
+create table if not exists executor( 
+	exists_id INTEGER primary key,
+	name varchar(60) not null,
+	genre_name varchar(60) not null
+);
+
+create table if not exists executorGenre( 
+	genre_id INTEGER not null references genre(genre_id),
+	exists_id INTEGER not null references executor(exists_id),
+	executor_genre INTEGER primary key
+);
+
+create table if not exists album(
+	album_id INTEGER primary key,
+	name varchar(80) not null,
+	year_of_manufacture date not null,
+	name_execotor varchar(60) not null
+);
+
+create table if not exists albumGenre( 
+	album_id INTEGER not null references album(album_id),
+	exists_id INTEGER not null references executor(exists_id),
+	album_genre INTEGER primary key
+);
+
+
+
+create table if not exists collection (
+	collection_id INTEGER primary key,
+	name varchar(60) not null, 
+	year_of_manufacture date not null
+);
+
+create table if not exists tracks( 
+	tracks_id INTEGER primary key references album(album_id), 
+	name varchar(80) not null,
+	albums varchar(80) not null,
+	duration varchar(20) not null,
+	collection_id INTEGER references collection(collection_id)
+);
