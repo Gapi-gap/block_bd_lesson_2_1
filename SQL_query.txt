@@ -1,51 +1,49 @@
-create table if not  exists genre (
+create table if not  exists Genre (
 	genre_id INTEGER primary key,
 	name varchar(60) not null
 );
 
-create table if not exists executor( 
-	exists_id INTEGER primary key,
-	name varchar(60) not null,
-	genre_name varchar(60) not null
+create table if not exists Executor( 
+	executor_id INTEGER primary key,
+	name varchar(60) not null
 );
 
-create table if not exists executorGenre( 
-	genre_id INTEGER not null references genre(genre_id),
-	exists_id INTEGER not null references executor(exists_id),
+create table if not exists ExecutorGenre( 
+	genre_id INTEGER not null references Genre(genre_id),
+	executor_id INTEGER not null references Executor(executor_id),
 	executor_genre INTEGER primary key
 );
 
-create table if not exists albums(
+create table if not exists Albums(
 	album_id INTEGER primary key,
 	name varchar(80) not null,
-	year_of_manufacture date not null,
-	name_execotor varchar(60) not null
+	year_of_manufacture DATE  not null
 );
 
-create table if not exists albumGenre( 
-	album_id INTEGER not null references albums(album_id),
-	exists_id INTEGER not null references executor(exists_id),
-	album_genre INTEGER primary key
+create table if not exists AlbumGenre( 
+	album_id INTEGER not null references Albums(album_id),
+	executor_id INTEGER not null references Executor(executor_id),
+	PRIMARY KEY (album_id, executor_id)
 );
 
 
 
-create table if not exists collection (
+create table if not exists Collection (
 	collection_id INTEGER primary key,
 	name varchar(60) not null, 
 	year_of_manufacture date not null
 );
 
-create table if not exists tracks( 
-	tracks_id INTEGER primary key references albums(album_id), 
+create table if not exists Tracks( 
+	tracks_id INTEGER primary key references Albums(album_id), 
 	name varchar(80) not null,
 	duration varchar(20) not null
 	
 );
 
-create table if not exists tracksAndCollection( 
-	traks_id INTEGER not null references tracks(tracks_id),
-	collection_id INTEGER not null references collection(collection_id),
+create table if not exists TracksCollection( 
+	traks_id INTEGER not null references Tracks(tracks_id),
+	collection_id INTEGER not null references Collection(collection_id),
 	traks_collection INTEGER primary key
 	
 );
